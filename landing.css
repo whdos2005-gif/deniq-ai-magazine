@@ -744,14 +744,14 @@ details.journey-step { display: block; min-height: 0; scroll-margin-top: 96px; b
 .hero h1[data-hero-title] { white-space: pre-line; font-size: clamp(40px, 3.4vw, 52px); }
 @media (max-width: 760px) { .hero h1[data-hero-title] { font-size: clamp(30px, 8.4vw, 40px); } }
 
-/* 심화반 검정 테마(2026-12-08 대표 결정: 초보반은 흰 바탕, 심화반은 검정 바탕으로 차이를 준다).
-   초보반 사이트와 같은 규칙을 그대로 쓰고 색 토큰만 다시 정의한다. 토큰으로 안 바뀌는 하드코딩 색만 아래에서 맞춘다.
+/* 심화반 검정 테마(2026-12-08 대표 결정: 기초반은 흰 바탕, 심화반은 검정 바탕으로 차이를 준다).
+   기초반 사이트와 같은 규칙을 그대로 쓰고 색 토큰만 다시 정의한다. 토큰으로 안 바뀌는 하드코딩 색만 아래에서 맞춘다.
    바탕 --gesso, 면 --paper/--raised, 글자 --ink, 보조 --muted, 선 --line, 강조 --blue(검정 위에서 읽히는 밝은 파랑). */
 :root {
   color-scheme: dark;
   --gesso: #0e0f11;
   --paper: #16181c;
-  --raised: #1d2232;
+  --raised: #1b1d22;
   --ink: #f2eee6;
   --muted: #a9adb5;
   --line: rgba(255, 255, 255, .15);
@@ -759,7 +759,7 @@ details.journey-step { display: block; min-height: 0; scroll-margin-top: 96px; b
   --intake-row-border: rgba(255, 255, 255, .15);
   --blue: #8ea2ff;
   --blue-deep: #c3cdff;
-  --blue-wash: #15182a;
+  --blue-wash: #17191d;
   --sand: #1a1c21;
 }
 .site-header { background: rgba(14, 15, 17, .94); }
@@ -794,10 +794,24 @@ details.journey-step { display: block; min-height: 0; scroll-margin-top: 96px; b
 .registration-summary { background: var(--paper); border-color: var(--line); }
 .bank-details dt { color: var(--muted); }
 .profile-photo { background: var(--sand); }
+/* 2026-12-08 밤 대표 "바꾼 걸로 안 바뀌어, 싹 수정해": 넓은 면에 남아 있던 남색 기운(--raised #1d2232, --blue-wash #15182a)을
+   무채색 차콜로 바꾸고(「수업 전과 후」·준비와 신청 안내·가져가는 것 그림 칸·수업 구조 요약), 강조 선·작은 채움도 버튼과 같은 #3b57e0으로 맞춘다.
+   글자 강조만 밝은 파랑(--blue #8ea2ff)으로 남는다. */
+.registration-summary { background: var(--raised); }
+.copy-button { color: #fff; background: #3b57e0; }
+.journey-activities li::before { background: #3b57e0; }
+.method-example,
+.payment-scope,
+.profile-quote { border-left-color: #3b57e0; }
+.promise,
+.instructor,
+.instructor-credit,
+.journey-content .journey-result,
+.deliverable-list article.deliverable-card { border-top-color: #3b57e0; }
 
-/* 수업 고르기 탭(초보반·심화반): 두 모집 사이트 공통. 지금 사이트 탭만 aria-current="page"로 다르다.
+/* 수업 고르기 탭(기초반·심화반): 두 모집 사이트 공통. 지금 사이트 탭만 aria-current="page"로 다르다.
    화면 가운데 같은 너비 두 칸짜리 전환 버튼. 지금 사이트 칸은 var(--ink)로 꽉 채우고 다른 칸은 테두리만 둔다.
-   색은 사이트 토큰을 따른다: 초보반(흰 바탕)은 검정 칸·흰 글자, 심화반(검정 바탕)은 흰 칸·검정 글자.
+   색은 사이트 토큰을 따른다: 기초반(흰 바탕)은 검정 칸·흰 글자, 심화반(검정 바탕)은 흰 칸·검정 글자.
    sticky가 아니라 맨 위에서만 보이고, 스크롤하면 sticky 헤더가 top:0에 붙는다(겹치지 않음). */
 .course-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); justify-content: center; padding: 14px 16px; background: var(--gesso); border-bottom: 1px solid var(--line); }
 .course-tabs a { min-width: 0; min-height: 56px; padding: 0 12px; display: flex; align-items: center; justify-content: center; color: var(--ink); background: var(--gesso); border: 2px solid var(--ink); font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: .02em; text-align: center; text-decoration: none; }

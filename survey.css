@@ -241,7 +241,7 @@ textarea:focus { border-color: var(--blue-soft); outline: 1px solid var(--blue-s
 :root {
   --black: #0e0f11;
   --near-black: #16181c;
-  --surface: #1d2232;
+  --surface: #1b1d22;
   --gesso: #f2eee6;
   --muted: #a9adb5;
   --blue-soft: #8ea2ff;
