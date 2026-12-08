@@ -100,7 +100,7 @@
   "adminUrl": "https://deniq-magazine-intake.whdos2005.workers.dev/admin",
   "visualVariant": "photo-editorial-v1",
   "operations": {
-    "date": "12월 20일(일)",
+    "date": "12월 13일(일)",
     "startTime": "15:00",
     "endTime": "18:00",
     "durationHours": 3,
@@ -120,10 +120,10 @@
     "refundAfterDeadline": "이후 취소에 대한 세부 환불 기준과 신청 방법은 모집 일정 확정 시 함께 안내합니다.",
     "sessions": [
       {
-        "id": "2026-12-20",
-        "label": "12월 20일(일)",
-        "startAt": "2026-12-20T15:00:00+09:00",
-        "endAt": "2026-12-20T18:00:00+09:00"
+        "id": "2026-12-13",
+        "label": "12월 13일(일)",
+        "startAt": "2026-12-13T15:00:00+09:00",
+        "endAt": "2026-12-13T18:00:00+09:00"
       }
     ]
   },
