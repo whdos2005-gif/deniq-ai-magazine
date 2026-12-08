@@ -234,3 +234,22 @@ textarea:focus { border-color: var(--blue-soft); outline: 1px solid var(--blue-s
 }
 .bot-field { position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden; }
 .session-options .option-label { font-size:clamp(20px,3vw,32px);line-height:1.45; }
+
+/* 심화반 검정 테마(2026-12-08): 질문지도 모집 페이지와 같은 바탕·면·글자·보조·선·강조 색을 쓴다.
+   파랑 채움(--blue) 위 흰 글자는 그대로 두고, 검정 위 글자로 쓰이는 파랑(--blue-soft)만 밝힌다.
+   색은 모집 페이지 시안 A「블루 포인트」와 같다: 채움 #3b57e0, 글자 강조 #8ea2ff. */
+:root {
+  --black: #0e0f11;
+  --near-black: #16181c;
+  --surface: #1d2232;
+  --gesso: #f2eee6;
+  --muted: #a9adb5;
+  --blue-soft: #8ea2ff;
+  --blue: #3b57e0;
+  --line: rgba(255, 255, 255, .15);
+  --line-strong: rgba(255, 255, 255, .42);
+}
+.actions { background: rgba(14, 15, 17, .96); }
+.intro-foot { color: var(--muted); }
+input::placeholder,
+textarea::placeholder { color: rgba(242, 238, 230, .56); }
