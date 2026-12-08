@@ -96,7 +96,7 @@
   "slogan": "다음 매거진은 나만의 편집부에게",
   "description": "터미널에서 AI로 무언가 만들어 본 분을 위한 심화반. 하루 동안 서브에이전트의 원리를 이해하고, IDE 안에 AI 편집부를 직접 지어, 내 인스타 매거진 첫 호를 마감합니다.",
   "cta": "사전 질문지 작성하기",
-  "mode": "review",
+  "mode": "live",
   "adminUrl": "https://deniq-magazine-intake.whdos2005.workers.dev/admin",
   "visualVariant": "photo-editorial-v1",
   "operations": {
@@ -277,7 +277,7 @@
   ],
   "survey": {
     "surveyVersion": "deniq-magazine-survey/v1",
-    "open": false,
+    "open": true,
     "endpoint": "https://deniq-magazine-intake.whdos2005.workers.dev/api/survey",
     "title": "심화반 사전 질문지",
     "intro": "참여할 회차를 고르고, 터미널 경험과 Claude 요금제를 알려 주세요. 수업 준비에 씁니다.",
