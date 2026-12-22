@@ -3,7 +3,7 @@
   "courseId": "deniq-ai-magazine",
   "title": "DENIQ AI 심화반 · 카드뉴스 제작기",
   "designRevision": "yunha-v5",
-  "operationsRevision": "magazine-december-20261208",
+  "operationsRevision": "magazine-20261222-2027-01-10",
   "instructor": {
     "name": "LOGAN",
     "role": "Studio DENIQ 대표 · 아트 디렉터",
@@ -100,9 +100,9 @@
   "adminUrl": "https://deniq-magazine-intake.whdos2005.workers.dev/admin",
   "visualVariant": "photo-editorial-v1",
   "operations": {
-    "date": "12월 19일(토)",
-    "startTime": "16:00",
-    "endTime": "20:00",
+    "date": "2027년 1월 10일(일)",
+    "startTime": "15:00",
+    "endTime": "19:00",
     "durationHours": 4,
     "venue": "압구정로데오역 도보 5분",
     "venueHint": "상세 장소는 참가자에게 개별 안내합니다.",
@@ -119,6 +119,14 @@
     "refundPolicy": "수업일 2주 전까지 취소 시 전액 환불",
     "refundAfterDeadline": "그 이후에는 환불이 불가합니다.",
     "sessions": [
+      {
+        "id": "2027-01-10",
+        "label": "2027년 1월 10일(일)",
+        "startAt": "2027-01-10T15:00:00+09:00",
+        "endAt": "2027-01-10T19:00:00+09:00"
+      }
+    ],
+    "archivedSessions": [
       {
         "id": "2026-12-19",
         "label": "12월 19일(토)",
