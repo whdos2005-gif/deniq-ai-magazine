@@ -809,17 +809,66 @@ details.journey-step { display: block; min-height: 0; scroll-margin-top: 96px; b
 .journey-content .journey-result,
 .deliverable-list article.deliverable-card { border-top-color: #3b57e0; }
 
-/* 수업 고르기 탭(기초반·심화반): 두 모집 사이트 공통. 지금 사이트 탭만 aria-current="page"로 다르다.
-   화면 가운데 같은 너비 두 칸짜리 전환 버튼. 지금 사이트 칸은 var(--ink)로 꽉 채우고 다른 칸은 테두리만 둔다.
-   색은 사이트 토큰을 따른다: 기초반(흰 바탕)은 검정 칸·흰 글자, 심화반(검정 바탕)은 흰 칸·검정 글자.
-   sticky가 아니라 맨 위에서만 보이고, 스크롤하면 sticky 헤더가 top:0에 붙는다(겹치지 않음). */
-.course-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); justify-content: center; padding: 14px 16px; background: var(--gesso); border-bottom: 1px solid var(--line); }
-.course-tabs a { min-width: 0; min-height: 56px; padding: 0 12px; display: flex; align-items: center; justify-content: center; color: var(--ink); background: var(--gesso); border: 2px solid var(--ink); font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: .02em; text-align: center; text-decoration: none; }
-.course-tabs a + a { border-left-width: 0; }
-.course-tabs a:not([aria-current="page"]):hover { background: var(--blue-wash); }
-.course-tabs a[aria-current="page"] { color: var(--gesso); background: var(--ink); }
-.course-tabs a:focus-visible { position: relative; z-index: 1; outline: 3px solid var(--blue); outline-offset: 3px; }
-@media (max-width: 760px) {
-  .course-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px 16px; }
-  .course-tabs a { min-height: 52px; padding-inline: 8px; }
+/* 수업 고르기 탭 · 두 과정과 날짜를 함께 표시 */
+:root { --course-bar: 76px; }
+.course-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 316px));
+  justify-content: center;
+  gap: 10px;
+  height: var(--course-bar);
+  padding: 10px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 91;
+  background: var(--gesso);
+  border-bottom: 1px solid var(--line);
+}
+.course-tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 54px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.25;
+  background: var(--blue);
+  color: var(--gesso);
+  border-radius: 9px;
+  text-decoration: none;
+  transition: filter .15s;
+}
+.course-tabs time { font-size: 15px; font-weight: 600; letter-spacing: -.025em; }
+.course-tabs a::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.course-tabs a[aria-current="page"] { background: var(--ink); }
+.course-tabs a[aria-current="page"]::after { width: 12px; height: 7px; border-width: 0 0 2px 2px; transform: translateY(-2px) rotate(-45deg); }
+.course-tabs a:hover { filter: brightness(1.12); }
+.course-tabs a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.site-header { top: var(--course-bar); }
+section[id], aside[id], details.journey-step, main[id] { scroll-margin-top: calc(96px + var(--course-bar)); }
+@media (max-width: 600px) {
+  :root { --course-bar: 68px; }
+  .course-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 12px; gap: 8px; }
+  .course-tabs a { min-height: 50px; gap: 7px; font-size: clamp(16px, 4.5vw, 18px); }
+  .course-tabs time { font-size: 13px; }
+  .course-tabs a::after { width: 7px; height: 7px; }
+}
+@media (max-width: 360px) {
+  .course-tabs { padding-inline: 8px; gap: 6px; }
+  .course-tabs a { gap: 5px; }
+  .course-tabs time { font-size: 12px; }
+}
+@media (max-height: 540px) {
+  .course-tabs { position: static; }
+  .site-header { top: 0; }
+  section[id], aside[id], details.journey-step, main[id] { scroll-margin-top: 96px; }
 }

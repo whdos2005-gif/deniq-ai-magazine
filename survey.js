@@ -21,7 +21,7 @@ const DEFAULT_CLAUDE_PLAN_OPTIONS = Object.freeze([
   { value: "unsure", label: "잘 모르겠어요" },
 ]);
 
-export const SESSION_IDS = Object.freeze(["2027-01-10"]);
+export const SESSION_IDS = Object.freeze(["2027-01-24"]);
 export const SURVEY_FIELDS = ["sessionId", "name", "age", "occupation", "terminalExperience", "claudePlan", "magazineTopic"];
 export const OPTIONAL_FIELDS = Object.freeze(["magazineTopic"]);
 const TOTAL_STEPS = SURVEY_FIELDS.length;
